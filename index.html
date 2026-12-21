@@ -1,459 +1,777 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Setbooks Revision Hub</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Setbooks Revision Hub | Kenya</title><style>
+
+:root {
+ --primary:#102b50;
+ --secondary:#174a7c;
+ --orange:#ff9800;
+ --light:#f3f6fb;
+ --white:#ffffff;
+ --text:#26344a;
+ --card:#ffffff;
+}
+
+body.dark {
+ --light:#101827;
+ --white:#192438;
+ --text:#edf2fa;
+ --card:#192438;
+ --primary:#081525;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
 }
 
 body {
-    background: #f2f5fa;
-    color: #17233b;
+ background:var(--light);
+ color:var(--text);
+ transition:.3s;
 }
 
 header {
-    background: #102b50;
-    color: white;
-    padding: 20px;
-    text-align: center;
+ background:linear-gradient(120deg,#102b50,#205c91);
+ color:white;
+ padding:22px 15px;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
 }
 
 header h1 {
-    color: #ff9800;
-    font-size: 25px;
+ color:#ffad26;
+ font-size:27px;
+ letter-spacing:1px;
 }
 
 header p {
-    margin-top: 8px;
-    color: #ddd;
+ margin-top:8px;
+ color:#eee;
+}
+
+.header-icon {
+ font-size:35px;
+ margin-bottom:8px;
 }
 
 nav {
-    background: #173d69;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+ background:#0c2340;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:7px;
+ padding:12px;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 3px 10px #0003;
 }
 
 nav button {
-    background: transparent;
-    border: 1px solid #ff9800;
-    color: white;
-    padding: 10px 14px;
-    border-radius: 7px;
-    cursor: pointer;
+ background:transparent;
+ color:white;
+ border:1px solid #ff9800;
+ border-radius:7px;
+ padding:10px 13px;
+ cursor:pointer;
+ font-size:13px;
 }
 
 nav button:hover {
-    background: #ff9800;
+ background:#ff9800;
+ color:#102b50;
 }
 
 .container {
-    max-width: 1050px;
-    margin: auto;
-    padding: 20px;
-}
-
-.hero {
-    background: linear-gradient(120deg,#102b50,#235b8d);
-    color: white;
-    padding: 35px 20px;
-    border-radius: 15px;
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-.hero h2 {
-    color: #ffb02e;
-    font-size: 27px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    line-height: 1.6;
-}
-
-.search {
-    width: 100%;
-    padding: 14px;
-    border: 2px solid #ddd;
-    border-radius: 9px;
-    margin: 18px 0;
-    font-size: 16px;
-}
-
-.section-title {
-    margin: 25px 0 15px;
-    color: #102b50;
-}
-
-.books {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 18px;
-}
-
-.book {
-    background: white;
-    border-radius: 13px;
-    padding: 22px;
-    box-shadow: 0 4px 12px #0001;
-    border-bottom: 4px solid #ff9800;
-    transition: .3s;
-}
-
-.book:hover {
-    transform: translateY(-5px);
-}
-
-.book h3 {
-    margin: 12px 0;
-    color: #173d69;
-}
-
-.book p {
-    line-height: 1.5;
-    color: #555;
-}
-
-.icon {
-    font-size: 35px;
-}
-
-.btn {
-    background: #ff9800;
-    border: none;
-    color: #102b50;
-    padding: 11px 17px;
-    margin-top: 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.btn:hover {
-    background: #e78600;
+ max-width:1150px;
+ margin:auto;
+ padding:20px;
 }
 
 .page {
-    display: none;
+ display:none;
+ animation:fade .3s;
 }
 
 .page.active {
-    display: block;
+ display:block;
+}
+
+@keyframes fade {
+ from {opacity:0;transform:translateY(8px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.hero {
+ background:linear-gradient(125deg,#102b50,#25649b);
+ padding:45px 20px;
+ border-radius:18px;
+ color:white;
+ text-align:center;
+ margin-bottom:25px;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero h2 {
+ color:#ffb02e;
+ font-size:32px;
+ margin-bottom:13px;
+}
+
+.hero p {
+ line-height:1.7;
+ max-width:650px;
+ margin:auto;
+}
+
+.hero button {
+ margin-top:20px;
+}
+
+.hero-decoration {
+ font-size:65px;
+ margin-bottom:15px;
+}
+
+.btn {
+ background:#ff9800;
+ border:none;
+ padding:12px 19px;
+ border-radius:8px;
+ color:#102b50;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 2px;
+}
+
+.btn:hover {
+ background:#e58a00;
+ transform:translateY(-2px);
+}
+
+.outline {
+ background:transparent;
+ border:1px solid #ff9800;
+ color:white;
+}
+
+.section-title {
+ color:var(--text);
+ margin:28px 0 16px;
+ border-left:5px solid #ff9800;
+ padding-left:12px;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:17px;
 }
 
 .card {
-    background: white;
-    margin: 15px 0;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px #0001;
+ background:var(--card);
+ padding:20px;
+ border-radius:13px;
+ box-shadow:0 4px 15px #00000010;
+ margin-bottom:15px;
+ border-bottom:3px solid #ff9800;
+ transition:.3s;
+}
+
+.card:hover {
+ transform:translateY(-3px);
 }
 
 .card h3 {
-    color: #173d69;
-    margin-bottom: 12px;
+ color:#e58a00;
+ margin-bottom:12px;
 }
 
 .card p {
-    line-height: 1.7;
+ line-height:1.7;
+}
+
+.icon {
+ font-size:36px;
+ margin-bottom:12px;
+}
+
+input,select,textarea {
+ width:100%;
+ padding:13px;
+ margin:9px 0;
+ border:1px solid #cbd3df;
+ border-radius:8px;
+ font-size:15px;
+ background:var(--card);
+ color:var(--text);
+}
+
+.search {
+ border:2px solid #ff9800;
+ margin:15px 0;
+}
+
+.small {
+ color:gray;
+ font-size:12px;
 }
 
 .answer {
-    display: none;
-    background: #edf8ef;
-    border-left: 4px solid #2e9d50;
-    padding: 13px;
-    margin-top: 12px;
-    line-height: 1.6;
+ display:none;
+ background:#eaf8ed;
+ color:#174b2c;
+ padding:15px;
+ border-radius:8px;
+ margin-top:12px;
+ line-height:1.7;
 }
 
-ul {
-    margin-left: 22px;
-    line-height: 1.9;
+body.dark .answer {
+ background:#203b2b;
+ color:#d8f5df;
 }
 
-footer {
-    background: #102b50;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    margin-top: 35px;
-    line-height: 1.8;
+.bookmark {
+ float:right;
+ cursor:pointer;
+ font-size:21px;
+}
+
+.list {
+ line-height:2;
+ padding-left:22px;
+}
+
+.stat {
+ text-align:center;
+ padding:20px;
+}
+
+.stat strong {
+ display:block;
+ font-size:27px;
+ color:#ff9800;
+ margin-bottom:8px;
 }
 
 .quiz-option {
-    display: block;
-    padding: 12px;
-    background: #f0f3f8;
-    margin: 8px 0;
-    border-radius: 7px;
-    cursor: pointer;
+ display:block;
+ background:var(--light);
+ padding:12px;
+ border-radius:7px;
+ margin:8px 0;
+ cursor:pointer;
 }
 
 .quiz-option input {
-    margin-right: 8px;
+ width:auto;
+}
+
+footer {
+ background:#0c2340;
+ color:white;
+ padding:30px 15px;
+ text-align:center;
+ margin-top:35px;
+ line-height:2;
+}
+
+footer strong {
+ color:#ff9800;
+}
+
+.top-actions {
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:15px 0;
+}
+
+.badge {
+ display:inline-block;
+ background:#ff9800;
+ color:#102b50;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.progress {
+ background:#ddd;
+ height:10px;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress div {
+ background:#ff9800;
+ height:100%;
+ width:0%;
+}
+
+.timer {
+ font-size:22px;
+ color:#e58a00;
+ font-weight:bold;
+ margin:15px 0;
 }
 
 @media(max-width:600px) {
-    header h1 {
-        font-size: 21px;
-    }
 
-    .hero h2 {
-        font-size: 23px;
-    }
+ header h1 {font-size:21px}
 
-    nav button {
-        padding: 9px;
-        font-size: 12px;
-    }
+ .hero h2 {font-size:25px}
+
+ .container {padding:13px}
+
+ nav button {font-size:11px;padding:9px}
+
 }
-</style></head><body><header>
-    <h1>📚 SETBOOKS REVISION HUB</h1>
-    <p>Your Learning and Literature Revision Centre</p>
-</header><nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('books')">Set Books</button>
-    <button onclick="showPage('questions')">Questions</button>
-    <button onclick="showPage('themes')">Themes</button>
-    <button onclick="showPage('quiz')">Quiz</button>
-</nav><div class="container"><!-- HOME --><section id="home" class="page active"><div class="hero">
-    <h2>Welcome to Setbooks Revision Hub</h2>
-    <p>Improve your literature knowledge through revision questions, character analysis, themes and interactive quizzes.</p>
-    <button class="btn" onclick="showPage('books')">Explore Set Books</button>
-</div><input class="search" id="searchHome"
-placeholder="Search for a book or revision topic..."
-oninput="searchBooks()">
 
-<h2 class="section-title">Available Set Books</h2><div class="books" id="bookCards"><div class="book">
-    <div class="icon">📖</div>
-    <h3>The Samaritan</h3>
-    <p>Explore characters, themes, questions and literature revision.</p>
-    <button class="btn" onclick="openBook('samaritan')">Explore Book</button>
-</div><div class="book">
-    <div class="icon">📘</div>
-    <h3>Fathers of Nations</h3>
-    <p>Explore the novel through original revision questions and study topics.</p>
-    <button class="btn" onclick="openBook('fathers')">Explore Book</button>
-</div></div><h2 class="section-title">Why Use This Website?</h2><div class="card">
-    <ul>
-        <li>Easy access to revision materials.</li>
-        <li>Questions and answers.</li>
-        <li>Literature themes and characters.</li>
-        <li>Interactive quizzes.</li>
-        <li>Mobile-friendly learning.</li>
-    </ul>
-</div></section><!-- BOOKS --><section id="books" class="page"><h2 class="section-title">Choose Your Set Book</h2><div class="books"><div class="book">
-    <div class="icon">📖</div>
-    <h3>The Samaritan</h3>
-    <p>Literature revision section.</p>
-    <button class="btn" onclick="openBook('samaritan')">Open</button>
-</div><div class="book">
-    <div class="icon">📘</div>
-    <h3>Fathers of Nations</h3>
-    <p>Literature revision section.</p>
-    <button class="btn" onclick="openBook('fathers')">Open</button>
-</div></div></section><!-- SAMARITAN --><section id="samaritan" class="page"><h2 class="section-title">The Samaritan</h2><div class="card">
-<h3>Revision Areas</h3>
-<ul>
+</style></head><body><header><div class="header-icon">📚</div><h1>SETBOOKS REVISION HUB</h1><p>Read • Revise • Practice • Excel</p><p class="small" style="color:#ddd">
+Your Kenyan School Learning Centre
+</p></header><nav><button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('books')">📚 Set Books</button>
+<button onclick="showPage('questions')">📝 Questions</button>
+<button onclick="showPage('subjects')">🎓 Subjects</button>
+<button onclick="showPage('quiz')">🧠 Quiz</button>
+<button onclick="showPage('dashboard')">📊 Dashboard</button>
+<button onclick="showPage('premium')">⭐ Premium</button>
+
+</nav><div class="container"><!-- HOME --><section id="home" class="page active"><div class="hero"><div class="hero-decoration">📖</div><h2>Welcome to Smart Revision!</h2><p>
+Discover learning materials, literature revision,
+examination practice and interactive quizzes.
+Prepare for your examinations with confidence.
+</p><button class="btn" onclick="showPage('books')">
+Explore Set Books
+</button><button class="btn outline" onclick="showPage('quiz')">
+Start Quiz
+</button></div><input class="search" id="mainSearch"
+placeholder="🔍 Search books, subjects, questions..."
+oninput="searchContent()">
+
+<h2 class="section-title">Learning Categories</h2><div class="grid"><div class="card">
+<div class="icon">📖</div>
+<h3>Set Books</h3>
+<p>Explore literature revision materials.</p>
+<button class="btn" onclick="showPage('books')">Explore</button>
+</div><div class="card">
+<div class="icon">📝</div>
+<h3>Questions & Answers</h3>
+<p>Practise literature and school questions.</p>
+<button class="btn" onclick="showPage('questions')">Start</button>
+</div><div class="card">
+<div class="icon">🎓</div>
+<h3>School Subjects</h3>
+<p>Explore different learning subjects.</p>
+<button class="btn" onclick="showPage('subjects')">Explore</button>
+</div><div class="card">
+<div class="icon">🧠</div>
+<h3>Quiz Challenge</h3>
+<p>Test your knowledge and get your score.</p>
+<button class="btn" onclick="showPage('quiz')">Play Quiz</button>
+</div></div><h2 class="section-title">Featured Set Books</h2><div class="grid"><div class="card searchable">
+<div class="icon">📘</div>
+<h3>The Samaritan</h3>
+<p>Literature study and revision.</p>
+<button class="btn" onclick="openBook('samaritan')">Open Book</button>
+</div><div class="card searchable">
+<div class="icon">📕</div>
+<h3>Fathers of Nations</h3>
+<p>Novel study and revision.</p>
+<button class="btn" onclick="openBook('fathers')">Open Book</button>
+</div></div></section><!-- SET BOOKS --><section id="books" class="page"><h2 class="section-title">📚 Set Books Library</h2><p>Choose a book to access its revision materials.</p><div class="grid"><div class="card">
+<div class="icon">📘</div>
+<h3>The Samaritan</h3>
+<p>Questions, themes, characters and essays.</p>
+<button class="btn" onclick="openBook('samaritan')">Study Now</button>
+</div><div class="card">
+<div class="icon">📕</div>
+<h3>Fathers of Nations</h3>
+<p>Literature revision and practice.</p>
+<button class="btn" onclick="openBook('fathers')">Study Now</button>
+</div></div></section><!-- SAMARITAN --><section id="samaritan" class="page"><h2 class="section-title">📘 The Samaritan</h2><div class="card">
+<h3>Study Menu</h3>
+<ul class="list">
 <li>Plot and setting</li>
-<li>Character analysis</li>
+<li>Characters and relationships</li>
 <li>Themes</li>
 <li>Language and style</li>
 <li>Literary techniques</li>
-<li>Essay writing</li>
+<li>Essay questions</li>
+<li>Chapter revision</li>
 </ul>
 </div><div class="card">
-<h3>Practice Question 1</h3>
-<p>Explain the importance of the title of a literary work.</p>
-<button class="btn" onclick="toggleAnswer('sa1')">Show Answer</button>
-<div class="answer" id="sa1">
-The title is important because it introduces the reader to the central subject or ideas of the work. Its full significance should be explained using relevant evidence from the text.
+<h3>General Literature Practice</h3>
+<p>What is the importance of setting in a literary work?</p>
+<button class="btn" onclick="toggleAnswer('s1')">Show Answer</button>
+<div class="answer" id="s1">
+Setting establishes the time and place of events. It can influence characters, shape conflicts and help communicate the author's message.
 </div>
 </div><div class="card">
-<h3>Practice Question 2</h3>
-<p>Explain how the setting of a literary work contributes to its development.</p>
-<button class="btn" onclick="toggleAnswer('sa2')">Show Answer</button>
-<div class="answer" id="sa2">
-Setting establishes where and when events occur. It can influence characters, shape conflicts and help communicate the author's message.
+<h3>General Literature Practice</h3>
+<p>Explain the importance of character development.</p>
+<button class="btn" onclick="toggleAnswer('s2')">Show Answer</button>
+<div class="answer" id="s2">
+Character development helps readers understand how characters change in their behaviour, relationships and attitudes.
 </div>
 </div><div class="card">
-<h3>Practice Question 3</h3>
-<p>What is the importance of character development in a novel?</p>
-<button class="btn" onclick="toggleAnswer('sa3')">Show Answer</button>
-<div class="answer" id="sa3">
-Character development helps readers understand changes in behaviour, relationships and attitudes as the story progresses.
-</div>
-</div><button class="btn" onclick="showPage('books')">Back to Books</button>
+<h3>Chapter-by-Chapter Revision</h3>
+<p>Detailed chapter questions will be organised here using verified study materials.</p>
+<span class="badge">Study material section</span>
+</div><button class="btn" onclick="showPage('books')">Back to Library</button>
 
-</section><!-- FATHERS OF NATIONS --><section id="fathers" class="page"><h2 class="section-title">Fathers of Nations</h2><div class="card">
-<h3>Revision Areas</h3>
-<ul>
-<li>Plot and setting</li>
+</section><!-- FATHERS --><section id="fathers" class="page"><h2 class="section-title">📕 Fathers of Nations</h2><div class="card">
+<h3>Study Menu</h3>
+<ul class="list">
+<li>Plot development</li>
 <li>Character analysis</li>
 <li>Major themes</li>
 <li>Conflict</li>
 <li>Language and style</li>
-<li>Essay questions</li>
+<li>Essay revision</li>
+<li>Chapter questions</li>
 </ul>
 </div><div class="card">
-<h3>Practice Question 1</h3>
-<p>Discuss the significance of the title Fathers of Nations.</p>
-<button class="btn" onclick="toggleAnswer('fa1')">Show Answer</button>
-<div class="answer" id="fa1">
-The title invites readers to examine leadership, responsibility and the relationship between those in authority and the people they serve. Support your interpretation with evidence from the novel.
-</div>
-</div><div class="card">
-<h3>Practice Question 2</h3>
-<p>How can leadership be used to develop the themes in a novel?</p>
-<button class="btn" onclick="toggleAnswer('fa2')">Show Answer</button>
-<div class="answer" id="fa2">
+<h3>General Literature Practice</h3>
+<p>Discuss the significance of leadership in a literary work.</p>
+<button class="btn" onclick="toggleAnswer('f1')">Show Answer</button>
+<div class="answer" id="f1">
 Leadership can reveal the values and decisions of characters. Through their actions, an author can explore responsibility, accountability and the consequences of power.
 </div>
 </div><div class="card">
-<h3>Practice Question 3</h3>
-<p>Explain the importance of conflict in a novel.</p>
-<button class="btn" onclick="toggleAnswer('fa3')">Show Answer</button>
-<div class="answer" id="fa3">
+<h3>General Literature Practice</h3>
+<p>Explain how conflict contributes to plot development.</p>
+<button class="btn" onclick="toggleAnswer('f2')">Show Answer</button>
+<div class="answer" id="f2">
 Conflict creates tension, develops the plot and reveals the personalities and motivations of characters.
 </div>
-</div><button class="btn" onclick="showPage('books')">Back to Books</button>
-
-</section><!-- QUESTIONS --><section id="questions" class="page"><h2 class="section-title">Literature Questions</h2><div class="card">
-<h3>Short Answer Questions</h3>
-<ol>
-<li>What is a theme in literature?</li>
-<li>Define characterisation.</li>
-<li>What is the role of setting?</li>
-<li>Explain the meaning of symbolism.</li>
-<li>What is irony?</li>
-<li>What is foreshadowing?</li>
-<li>Explain the importance of conflict.</li>
-</ol>
 </div><div class="card">
+<h3>Chapter-by-Chapter Revision</h3>
+<p>Detailed questions and answers can be added using verified class revision materials.</p>
+<span class="badge">Study material section</span>
+</div><button class="btn" onclick="showPage('books')">Back to Library</button>
+
+</section><!-- QUESTIONS --><section id="questions" class="page"><h2 class="section-title">📝 Questions and Answers</h2><div class="card">
+<h3>Literature Questions</h3><div class="question-item">
+<p>1. Define a theme in literature.</p>
+<button class="btn" onclick="toggleAnswer('q1')">Answer</button>
+<div class="answer" id="q1">
+A theme is a central idea, subject or message explored in a literary work.
+</div>
+</div><hr style="margin:15px 0"><div class="question-item">
+<p>2. What is characterisation?</p>
+<button class="btn" onclick="toggleAnswer('q2')">Answer</button>
+<div class="answer" id="q2">
+Characterisation is the way an author creates and develops characters in a literary work.
+</div>
+</div><hr style="margin:15px 0"><div class="question-item">
+<p>3. What is symbolism?</p>
+<button class="btn" onclick="toggleAnswer('q3')">Answer</button>
+<div class="answer" id="q3">
+Symbolism is the use of an object, action or image to represent a deeper meaning.
+</div>
+</div></div><div class="card">
 <h3>Essay Practice</h3>
-<ol>
-<li>Discuss the role of characters in communicating an author's message.</li>
-<li>Explain how conflict contributes to plot development.</li>
-<li>Discuss the use of literary techniques in developing themes.</li>
-<li>Examine the importance of setting in a literary work.</li>
+<ol class="list">
+<li>Discuss the role of setting in literature.</li>
+<li>Explain the importance of conflict.</li>
+<li>Discuss character development.</li>
+<li>Explain how an author communicates themes.</li>
 </ol>
-<p><b>Instruction:</b> Support your answers with relevant examples from the books.</p>
-</div></section><!-- THEMES --><section id="themes" class="page"><h2 class="section-title">Literature Study Guide</h2><div class="card">
-<h3>Understanding Themes</h3>
-<p>A theme is a central idea or message explored in a literary work.</p>
-</div><div class="card">
-<h3>Characterisation</h3>
-<p>Characterisation is the way an author presents and develops characters in a literary work.</p>
-</div><div class="card">
-<h3>Setting</h3>
-<p>Setting refers to the time and place in which events occur.</p>
-</div><div class="card">
-<h3>Conflict</h3>
-<p>Conflict refers to a struggle between opposing forces, ideas or characters.</p>
-</div><div class="card">
-<h3>Symbolism</h3>
-<p>Symbolism is the use of objects, actions or images to represent deeper meanings.</p>
-</div></section><!-- QUIZ --><section id="quiz" class="page"><h2 class="section-title">Literature Quiz Challenge</h2><div class="card"><form id="quizForm"><p><b>1. What is a theme?</b></p><label class="quiz-option">
-<input type="radio" name="q1" value="a"> The main message or idea
-</label><label class="quiz-option">
-<input type="radio" name="q1" value="b"> The name of a book
-</label><label class="quiz-option">
-<input type="radio" name="q1" value="c"> The number of pages
-</label><br><p><b>2. What does setting refer to?</b></p><label class="quiz-option">
-<input type="radio" name="q2" value="a"> The author's name
-</label><label class="quiz-option">
-<input type="radio" name="q2" value="b"> Time and place of events
-</label><label class="quiz-option">
-<input type="radio" name="q2" value="c"> The book cover
-</label><br><p><b>3. What is characterisation?</b></p><label class="quiz-option">
-<input type="radio" name="q3" value="a"> Dividing a book into pages
-</label><label class="quiz-option">
-<input type="radio" name="q3" value="b"> Naming chapters
-</label><label class="quiz-option">
-<input type="radio" name="q3" value="c"> Presenting and developing characters
-</label><br><button type="button" class="btn" onclick="markQuiz()">Submit Answers</button>
+</div></section><!-- SUBJECTS --><section id="subjects" class="page"><h2 class="section-title">🎓 School Examination Centre</h2><div class="grid"><div class="card"><div class="icon">🇬🇧</div><h3>English</h3><p>Grammar, comprehension and composition.</p><button class="btn" onclick="subject('English')">Open</button></div><div class="card"><div class="icon">🇰🇪</div><h3>Kiswahili</h3><p>Sarufi, fasihi and insha.</p><button class="btn" onclick="subject('Kiswahili')">Open</button></div><div class="card"><div class="icon">➗</div><h3>Mathematics</h3><p>Exercises and mathematical revision.</p><button class="btn" onclick="subject('Mathematics')">Open</button></div><div class="card"><div class="icon">🧬</div><h3>Biology</h3><p>Biological concepts and revision.</p><button class="btn" onclick="subject('Biology')">Open</button></div><div class="card"><div class="icon">⚗️</div><h3>Chemistry</h3><p>Chemistry concepts and exercises.</p><button class="btn" onclick="subject('Chemistry')">Open</button></div><div class="card"><div class="icon">⚡</div><h3>Physics</h3><p>Physics questions and calculations.</p><button class="btn" onclick="subject('Physics')">Open</button></div><div class="card"><div class="icon">🌍</div><h3>Geography</h3><p>Geographical concepts.</p><button class="btn" onclick="subject('Geography')">Open</button></div><div class="card"><div class="icon">🏛️</div><h3>History</h3><p>Historical events and revision.</p><button class="btn" onclick="subject('History')">Open</button></div><div class="card"><div class="icon">📜</div><h3>CRE</h3><p>Christian Religious Education.</p><button class="btn" onclick="subject('CRE')">Open</button></div></div><div id="subjectDetails" class="card" style="display:none">
+<h3 id="subjectTitle"></h3>
+<p id="subjectDescription"></p>
+</div></section><!-- QUIZ --><section id="quiz" class="page"><h2 class="section-title">🧠 Interactive Quiz Challenge</h2><div class="card"><p>Answer the questions and submit to see your score.</p><div id="quizQuestions"></div><button class="btn" onclick="markQuiz()">Submit Examination</button>
 
-</form><h3 id="quizResult" style="margin-top:20px;color:#173d69;"></h3></div></section></div><footer>
-<h3>📚 SETBOOKS REVISION HUB</h3>
-<p>Read • Revise • Practice • Excel</p>
-<p>Educational revision platform</p>
+<h3 id="quizResult" style="margin-top:20px"></h3></div></section><!-- DASHBOARD --><section id="dashboard" class="page"><h2 class="section-title">📊 Student Dashboard</h2><div class="grid"><div class="card stat">
+<strong id="totalScore">0</strong>
+Total Quiz Points
+</div><div class="card stat">
+<strong id="quizCount">0</strong>
+Quizzes Completed
+</div><div class="card stat">
+<strong id="bookmarkCount">0</strong>
+Saved Questions
+</div></div><div class="card">
+<h3>Learning Progress</h3>
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+<p id="progressText">Complete quizzes to track your progress.</p>
+</div><div class="card">
+<h3>⭐ Saved Questions</h3>
+<div id="savedList">No saved questions yet.</div>
+</div></section><!-- PREMIUM --><section id="premium" class="page"><h2 class="section-title">⭐ Premium Learning</h2><div class="hero">
+<h2>Premium Revision Materials</h2>
+<p>Discover additional revision materials and learning resources.</p>
+</div><div class="grid"><div class="card">
+<div class="icon">📚</div>
+<h3>Premium Notes</h3>
+<p>Extended revision notes and explanations.</p>
+<span class="badge">Coming Soon</span>
+</div><div class="card">
+<div class="icon">📝</div>
+<h3>Revision Packages</h3>
+<p>Additional examination practice.</p>
+<span class="badge">Coming Soon</span>
+</div><div class="card">
+<div class="icon">📥</div>
+<h3>PDF Materials</h3>
+<p>Additional downloadable study materials.</p>
+<span class="badge">Coming Soon</span>
+</div></div></section></div><footer><h2>📚 SETBOOKS REVISION HUB</h2><p>Read • Revise • Practice • Excel</p><p>Supporting students through digital learning.</p><p>Educational revision platform.</p><strong>Learn Today. Succeed Tomorrow.</strong>
+
+<br><button class="btn" onclick="toggleDark()">🌙 Change Appearance</button>
+
 </footer><script>
 
-function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(page => {
-        page.classList.remove('active');
-    });
+// NAVIGATION
 
-    const target = document.getElementById(pageId);
+function showPage(id) {
 
-    if(target) {
-        target.classList.add('active');
-        window.scrollTo(0,0);
-    }
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+window.scrollTo({top:0,behavior:'smooth'});
+
 }
 
-function openBook(book) {
-    showPage(book);
+// BOOKS
+
+function openBook(id) {
+showPage(id);
 }
+
+// ANSWERS
 
 function toggleAnswer(id) {
-    const answer = document.getElementById(id);
 
-    answer.style.display =
-        answer.style.display === 'block' ? 'none' : 'block';
-}
+let a=document.getElementById(id);
 
-function markQuiz() {
-
-    const answers = {
-        q1: 'a',
-        q2: 'b',
-        q3: 'c'
-    };
-
-    let score = 0;
-
-    for(let q in answers) {
-        const selected = document.querySelector(
-            'input[name="' + q + '"]:checked'
-        );
-
-        if(selected && selected.value === answers[q]) {
-            score++;
-        }
-    }
-
-    document.getElementById('quizResult').innerHTML =
-        'Your score: ' + score + ' / 3';
+a.style.display=a.style.display==='block'?'none':'block';
 
 }
 
-function searchBooks() {
+// DARK MODE
 
-    const input = document.getElementById('searchHome')
-        .value.toLowerCase();
+function toggleDark() {
 
-    const books = document.querySelectorAll('#bookCards .book');
+document.body.classList.toggle('dark');
 
-    books.forEach(book => {
-        book.style.display =
-            book.innerText.toLowerCase().includes(input)
-            ? 'block' : 'none';
-    });
+localStorage.setItem(
+'darkMode',
+document.body.classList.contains('dark')
+);
 
 }
+
+if(localStorage.getItem('darkMode')==='true'){
+document.body.classList.add('dark');
+}
+
+// SEARCH
+
+function searchContent() {
+
+let query=document.getElementById('mainSearch').value.toLowerCase();
+
+if(!query)return;
+
+let matches=['books','samaritan','fathers','questions','subjects'];
+
+let found=false;
+
+matches.forEach(id=>{
+
+let el=document.getElementById(id);
+
+if(el && el.innerText.toLowerCase().includes(query)){
+showPage(id);
+found=true;
+}
+
+});
+
+if(!found) {
+showPage('home');
+}
+
+}
+
+// SUBJECTS
+
+function subject(name) {
+
+let descriptions={
+English:'English grammar, comprehension, literature and composition revision.',
+Kiswahili:'Sarufi, fasihi, insha na ufahamu.',
+Mathematics:'Mathematical exercises and revision.',
+Biology:'Biological concepts and practice questions.',
+Chemistry:'Chemistry topics and exercises.',
+Physics:'Physics concepts and calculations.',
+Geography:'Physical and human geography revision.',
+History:'Historical events and concepts.',
+CRE:'Christian Religious Education revision.'
+};
+
+document.getElementById('subjectDetails').style.display='block';
+
+document.getElementById('subjectTitle').innerText=name;
+
+document.getElementById('subjectDescription').innerText=descriptions[name];
+
+}
+
+// QUIZ
+
+const quizData=[
+
+{
+q:'What is a theme in literature?',
+o:['A central idea or message','The book cover','The page number'],
+a:0
+},
+
+{
+q:'What is setting?',
+o:['The author's biography','Time and place of events','The book price'],
+a:1
+},
+
+{
+q:'What is characterisation?',
+o:['Writing a title','Dividing chapters','Developing characters'],
+a:2
+},
+
+{
+q:'What is symbolism?',
+o:['Using an object to represent a deeper meaning','Counting paragraphs','Writing a summary'],
+a:0
+},
+
+{
+q:'What is conflict?',
+o:['A book title','A struggle between opposing forces','A chapter heading'],
+a:1
+}
+
+];
+
+function loadQuiz(){
+
+let area=document.getElementById('quizQuestions');
+
+quizData.forEach((item,i)=>{
+
+let html='<div class="card"><h3>'+(i+1)+'. '+item.q+'</h3>';
+
+item.o.forEach((option,j)=>{
+
+html+='<label class="quiz-option"><input type="radio" name="quiz'+i+'" value="'+j+'"> '+option+'</label>';
+
+});
+
+html+='</div>';
+
+area.innerHTML+=html;
+
+});
+
+}
+
+loadQuiz();
+
+let totalScore=Number(localStorage.getItem('totalScore'))||0;
+
+let quizCount=Number(localStorage.getItem('quizCount'))||0;
+
+function updateDashboard(){
+
+document.getElementById('totalScore').innerText=totalScore;
+
+document.getElementById('quizCount').innerText=quizCount;
+
+let percent=quizCount?Math.round(totalScore/(quizCount*quizData.length)*100):0;
+
+document.getElementById('progressBar').style.width=percent+'%';
+
+document.getElementById('progressText').innerText=percent+'% average quiz performance';
+
+}
+
+function markQuiz(){
+
+let score=0;
+
+quizData.forEach((q,i)=>{
+
+let selected=document.querySelector('input[name="quiz'+i+'"]:checked');
+
+if(selected && Number(selected.value)===q.a){
+score++;
+}
+
+});
+
+totalScore+=score;
+
+quizCount++;
+
+localStorage.setItem('totalScore',totalScore);
+
+localStorage.setItem('quizCount',quizCount);
+
+document.getElementById('quizResult').innerText=
+
+'Your score: '+score+' / '+quizData.length;
+
+updateDashboard();
+
+}
+
+// BOOKMARKS
+
+let bookmarks=JSON.parse(localStorage.getItem('bookmarks')||'[]');
+
+function saveQuestion(question){
+
+if(bookmarks.includes(question))return;
+
+bookmarks.push(question);
+
+localStorage.setItem('bookmarks',JSON.stringify(bookmarks));
+
+updateBookmarks();
+
+}
+
+function updateBookmarks(){
+
+document.getElementById('bookmarkCount').innerText=bookmarks.length;
+
+document.getElementById('savedList').innerHTML=
+
+bookmarks.length?bookmarks.map(q=>'<p>⭐ '+q+'</p>').join(''):'No saved questions yet.';
+
+}
+
+updateDashboard();
+
+updateBookmarks();
 
 </script></body>
 </html>
